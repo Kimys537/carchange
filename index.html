@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TuneLab | 汽车调教可视化</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">Real-time Setup Lab</p>
+        <h1>把赛车调教变成一眼就能理解的性能地图</h1>
+        <p class="hero-text">
+          通过调节齿比、防倾杆、阻尼、胎压与弹簧，实时观察车辆在加速、极速、转向响应、抓地力、稳定性与舒适性上的变化。
+        </p>
+        <div class="hero-tags">
+          <span>齿比映射</span>
+          <span>悬挂平衡</span>
+          <span>轮胎工作窗口</span>
+        </div>
+      </div>
+      <div class="hero-card">
+        <p class="hero-card-label">当前调教倾向</p>
+        <h2 id="setupTitle">中性均衡</h2>
+        <p id="setupDescription">
+          这套设定兼顾了弯中支撑与高速稳定，适合作为基准开始微调。
+        </p>
+      </div>
+    </header>
+
+    <main class="dashboard">
+      <section class="panel controls-panel">
+        <div class="panel-heading">
+          <p class="kicker">Setup Controls</p>
+          <h3>调教参数</h3>
+        </div>
+        <div class="controls-grid" id="controls"></div>
+      </section>
+
+      <section class="panel metrics-panel">
+        <div class="panel-heading">
+          <p class="kicker">Live Telemetry</p>
+          <h3>实时性能</h3>
+        </div>
+
+        <div class="score-strip">
+          <article>
+            <span>综合评分</span>
+            <strong id="overallScore">0</strong>
+          </article>
+          <article>
+            <span>赛道风格</span>
+            <strong id="drivingBias">-</strong>
+          </article>
+          <article>
+            <span>推荐用途</span>
+            <strong id="bestUse">-</strong>
+          </article>
+        </div>
+
+        <div class="viz-grid">
+          <div class="chart-card">
+            <div class="chart-header">
+              <h4>车辆性能雷达图</h4>
+              <p>越外圈代表表现越强</p>
+            </div>
+            <svg id="radarChart" viewBox="0 0 320 320" aria-label="车辆性能雷达图"></svg>
+          </div>
+
+          <div class="chart-card">
+            <div class="chart-header">
+              <h4>性能条形图</h4>
+              <p>读取单项强弱更直接</p>
+            </div>
+            <div class="bars" id="metricBars"></div>
+          </div>
+        </div>
+
+        <div class="curve-card">
+          <div class="chart-header">
+            <h4>调教趋势曲线</h4>
+            <p>观察不同车速下的前后轴抓地与车身稳定变化</p>
+          </div>
+          <svg id="balanceCurve" viewBox="0 0 720 280" aria-label="调教趋势曲线"></svg>
+          <div class="curve-legend">
+            <span><i class="legend front"></i>前轴抓地</span>
+            <span><i class="legend rear"></i>后轴抓地</span>
+            <span><i class="legend stability"></i>稳定窗口</span>
+          </div>
+        </div>
+
+        <div class="insights-grid">
+          <article class="insight-card">
+            <span>0-100 km/h</span>
+            <strong id="launchTime">-</strong>
+            <p>结合齿比、胎压与阻尼后的推算起步成绩</p>
+          </article>
+          <article class="insight-card">
+            <span>预估极速</span>
+            <strong id="topSpeed">-</strong>
+            <p>短齿比提升冲刺，长齿比释放尾速潜力</p>
+          </article>
+          <article class="insight-card">
+            <span>过弯姿态</span>
+            <strong id="cornerFeel">-</strong>
+            <p>综合防倾杆、弹簧和阻尼判断弯中车身动态</p>
+          </article>
+          <article class="insight-card">
+            <span>前后平衡</span>
+            <strong id="axleBalance">-</strong>
+            <p>判断是偏转向不足、偏中性，还是更容易尾部旋转</p>
+          </article>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <template id="controlTemplate">
+    <label class="control-card">
+      <div class="control-meta">
+        <div>
+          <span class="control-name"></span>
+          <p class="control-hint"></p>
+        </div>
+        <strong class="control-value"></strong>
+      </div>
+      <input class="control-slider" type="range">
+      <div class="control-scale">
+        <span class="control-min"></span>
+        <span class="control-max"></span>
+      </div>
+    </label>
+  </template>
+
+  <script src="script.js"></script>
+</body>
+</html>
