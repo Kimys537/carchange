@@ -1,113 +1,147 @@
-const controlConfig = [
+const carModels = [
   {
-    key: "gearRatio",
-    label: "终传齿比",
-    hint: "更大数值偏向爆发与出弯响应，更小数值偏向尾速。",
-    min: 2.8,
-    max: 4.6,
-    step: 0.01,
-    defaultValue: 3.55,
-    unit: "",
+    key: "hotHatch",
+    name: "前驱钢炮",
+    summary: "前轴响应快，入弯信心高，但极限更容易推头。",
+    tags: "FWD / 灵活 / 城市赛道",
+    traits: {
+      accelerationBias: 3,
+      topSpeedBias: -2,
+      turnInBias: 4,
+      gripBias: -2,
+      stabilityBias: 2,
+      comfortBias: 2,
+      yawBias: -0.22,
+      rollBias: 0.12,
+      pitchBias: 0.08,
+    },
+    defaults: {
+      gearRatio: 3.72,
+      frontAntiRollBar: 5.8,
+      rearAntiRollBar: 5.1,
+      frontDamping: 6.0,
+      rearDamping: 5.4,
+      frontTirePressure: 29.4,
+      rearTirePressure: 28.7,
+      frontSpringRate: 94,
+      rearSpringRate: 86,
+    },
   },
   {
-    key: "frontAntiRollBar",
-    label: "前防倾杆",
-    hint: "前轴更硬会提升转向响应，但也更容易推头。",
-    min: 1,
-    max: 10,
-    step: 0.1,
-    defaultValue: 5.2,
-    unit: "",
-    axle: "front",
+    key: "gtRwd",
+    name: "后驱 GT",
+    summary: "尾速和牵引更强，出弯姿态更活，适合高速赛道。",
+    tags: "RWD / 高速 / 出弯驱动",
+    traits: {
+      accelerationBias: 4,
+      topSpeedBias: 5,
+      turnInBias: 1,
+      gripBias: 2,
+      stabilityBias: 1,
+      comfortBias: -1,
+      yawBias: 0.18,
+      rollBias: 0.06,
+      pitchBias: 0.03,
+    },
+    defaults: {
+      gearRatio: 3.42,
+      frontAntiRollBar: 5.2,
+      rearAntiRollBar: 6.1,
+      frontDamping: 5.6,
+      rearDamping: 6.1,
+      frontTirePressure: 28.9,
+      rearTirePressure: 29.7,
+      frontSpringRate: 86,
+      rearSpringRate: 98,
+    },
   },
   {
-    key: "rearAntiRollBar",
-    label: "后防倾杆",
-    hint: "后轴更硬会让车尾更积极，过多会让尾部更活跃。",
-    min: 1,
-    max: 10,
-    step: 0.1,
-    defaultValue: 5.8,
-    unit: "",
-    axle: "rear",
+    key: "midEngine",
+    name: "中置引擎跑车",
+    summary: "重心集中、响应极快，调得太激进时尾部也会更敏感。",
+    tags: "MR / 敏捷 / 技术赛道",
+    traits: {
+      accelerationBias: 2,
+      topSpeedBias: 2,
+      turnInBias: 6,
+      gripBias: 4,
+      stabilityBias: -2,
+      comfortBias: -3,
+      yawBias: 0.3,
+      rollBias: -0.02,
+      pitchBias: -0.02,
+    },
+    defaults: {
+      gearRatio: 3.58,
+      frontAntiRollBar: 5.0,
+      rearAntiRollBar: 6.2,
+      frontDamping: 5.8,
+      rearDamping: 6.3,
+      frontTirePressure: 28.8,
+      rearTirePressure: 29.4,
+      frontSpringRate: 90,
+      rearSpringRate: 104,
+    },
   },
   {
-    key: "frontDamping",
-    label: "前阻尼",
-    hint: "前轴阻尼控制入弯俯仰和方向建立速度。",
-    min: 1,
-    max: 10,
-    step: 0.1,
-    defaultValue: 5.7,
-    unit: "",
-    axle: "front",
-  },
-  {
-    key: "rearDamping",
-    label: "后阻尼",
-    hint: "后轴阻尼影响出弯压缩回弹和尾部稳定感。",
-    min: 1,
-    max: 10,
-    step: 0.1,
-    defaultValue: 5.9,
-    unit: "",
-    axle: "rear",
-  },
-  {
-    key: "frontTirePressure",
-    label: "前胎压",
-    hint: "前轴胎压决定转向初段抓地和温度建立速度。",
-    min: 24,
-    max: 38,
-    step: 0.1,
-    defaultValue: 29.0,
-    unit: " psi",
-    axle: "front",
-  },
-  {
-    key: "rearTirePressure",
-    label: "后胎压",
-    hint: "后轴胎压影响牵引输出与高速尾部支撑。",
-    min: 24,
-    max: 38,
-    step: 0.1,
-    defaultValue: 29.8,
-    unit: " psi",
-    axle: "rear",
-  },
-  {
-    key: "frontSpringRate",
-    label: "前弹簧",
-    hint: "前轴更硬会强化车头支撑，但也会压缩前轮抓地窗口。",
-    min: 40,
-    max: 160,
-    step: 1,
-    defaultValue: 88,
-    unit: " N/mm",
-    axle: "front",
-  },
-  {
-    key: "rearSpringRate",
-    label: "后弹簧",
-    hint: "后轴更硬会让响应更灵敏，也更考验油门控制。",
-    min: 40,
-    max: 160,
-    step: 1,
-    defaultValue: 96,
-    unit: " N/mm",
-    axle: "rear",
+    key: "awdTrack",
+    name: "四驱赛道车",
+    summary: "抓地和稳定性更宽容，综合效率高，适合多种赛道。",
+    tags: "AWD / 稳定 / 全能",
+    traits: {
+      accelerationBias: 6,
+      topSpeedBias: 1,
+      turnInBias: -1,
+      gripBias: 5,
+      stabilityBias: 5,
+      comfortBias: -2,
+      yawBias: -0.08,
+      rollBias: 0.16,
+      pitchBias: 0.12,
+    },
+    defaults: {
+      gearRatio: 3.66,
+      frontAntiRollBar: 5.6,
+      rearAntiRollBar: 5.7,
+      frontDamping: 6.1,
+      rearDamping: 6.0,
+      frontTirePressure: 29.2,
+      rearTirePressure: 29.5,
+      frontSpringRate: 96,
+      rearSpringRate: 100,
+    },
   },
 ];
 
-const state = Object.fromEntries(
-  controlConfig.map((item) => [item.key, item.defaultValue]),
-);
+const controlConfig = [
+  { key: "gearRatio", label: "终传齿比", hint: "更大数值偏向爆发与出弯响应，更小数值偏向尾速。", min: 2.8, max: 4.6, step: 0.01, unit: "" },
+  { key: "frontAntiRollBar", label: "前防倾杆", hint: "前轴更硬会提升转向响应，但也更容易推头。", min: 1, max: 10, step: 0.1, unit: "", axle: "front" },
+  { key: "rearAntiRollBar", label: "后防倾杆", hint: "后轴更硬会让车尾更积极，过多会让尾部更活跃。", min: 1, max: 10, step: 0.1, unit: "", axle: "rear" },
+  { key: "frontDamping", label: "前阻尼", hint: "前轴阻尼控制入弯俯仰和方向建立速度。", min: 1, max: 10, step: 0.1, unit: "", axle: "front" },
+  { key: "rearDamping", label: "后阻尼", hint: "后轴阻尼影响出弯压缩回弹和尾部稳定感。", min: 1, max: 10, step: 0.1, unit: "", axle: "rear" },
+  { key: "frontTirePressure", label: "前胎压", hint: "前轴胎压决定转向初段抓地和温度建立速度。", min: 24, max: 38, step: 0.1, unit: " psi", axle: "front" },
+  { key: "rearTirePressure", label: "后胎压", hint: "后轴胎压影响牵引输出与高速尾部支撑。", min: 24, max: 38, step: 0.1, unit: " psi", axle: "rear" },
+  { key: "frontSpringRate", label: "前弹簧", hint: "前轴更硬会强化车头支撑，但也会压缩前轮抓地窗口。", min: 40, max: 160, step: 1, unit: " N/mm", axle: "front" },
+  { key: "rearSpringRate", label: "后弹簧", hint: "后轴更硬会让响应更灵敏，也更考验油门控制。", min: 40, max: 160, step: 1, unit: " N/mm", axle: "rear" },
+];
+
+const state = {
+  model: carModels[0].key,
+  ...carModels[0].defaults,
+};
 
 const controlsRoot = document.querySelector("#controls");
 const template = document.querySelector("#controlTemplate");
 const radarChart = document.querySelector("#radarChart");
 const metricBars = document.querySelector("#metricBars");
 const balanceCurve = document.querySelector("#balanceCurve");
+const attitudeFigure = document.querySelector("#attitudeFigure");
+const modelSelect = document.querySelector("#carModel");
+const modelName = document.querySelector("#modelName");
+const modelSummary = document.querySelector("#modelSummary");
+const modelTags = document.querySelector("#modelTags");
+
+const controlRefs = {};
 
 const scoreTargets = {
   overall: document.querySelector("#overallScore"),
@@ -138,6 +172,21 @@ function formatValue(config, value) {
   return `${value.toFixed(decimals)}${config.unit}`;
 }
 
+function getCurrentModel() {
+  return carModels.find((item) => item.key === state.model) || carModels[0];
+}
+
+function buildModelPicker() {
+  modelSelect.innerHTML = carModels
+    .map((model) => `<option value="${model.key}">${model.name}</option>`)
+    .join("");
+
+  modelSelect.value = state.model;
+  modelSelect.addEventListener("change", (event) => {
+    applyModelDefaults(event.target.value);
+  });
+}
+
 function buildControls() {
   controlConfig.forEach((config) => {
     const fragment = template.content.cloneNode(true);
@@ -151,14 +200,14 @@ function buildControls() {
 
     label.textContent = config.label;
     hint.textContent = config.hint;
-    value.textContent = formatValue(config, config.defaultValue);
+    value.textContent = formatValue(config, state[config.key]);
     min.textContent = `${config.min}${config.unit}`;
     max.textContent = `${config.max}${config.unit}`;
 
     slider.min = config.min;
     slider.max = config.max;
     slider.step = config.step;
-    slider.value = config.defaultValue;
+    slider.value = state[config.key];
     slider.name = config.key;
     slider.setAttribute("aria-label", config.label);
 
@@ -169,13 +218,33 @@ function buildControls() {
       updateDashboard();
     });
 
+    controlRefs[config.key] = { slider, value, config };
     card.dataset.key = config.key;
     card.dataset.axle = config.axle || "shared";
     controlsRoot.appendChild(fragment);
   });
 }
 
+function applyModelDefaults(modelKey) {
+  const model = carModels.find((item) => item.key === modelKey);
+  if (!model) return;
+
+  state.model = model.key;
+  Object.entries(model.defaults).forEach(([key, value]) => {
+    state[key] = value;
+    const ref = controlRefs[key];
+    if (ref) {
+      ref.slider.value = value;
+      ref.value.textContent = formatValue(ref.config, value);
+    }
+  });
+
+  updateDashboard();
+}
+
 function evaluateSetup() {
+  const model = getCurrentModel();
+  const traits = model.traits;
   const gearShortness = normalize(state.gearRatio, 2.8, 4.6);
   const frontBar = normalize(state.frontAntiRollBar, 1, 10);
   const rearBar = normalize(state.rearAntiRollBar, 1, 10);
@@ -196,37 +265,36 @@ function evaluateSetup() {
   const rearPlatform = (rearBar + rearDamping + rearSpring) / 3;
   const axleDelta = rearPlatform - frontPlatform;
   const pressureDelta = rearPressure - frontPressure;
-  const dampingBalance = rearDampingWindow - frontDampingWindow;
   const tractionBias = rearGripWindow - frontGripWindow;
   const balanceWindow = clamp(1 - Math.abs(axleDelta) * 0.85 - Math.abs(pressureDelta) * 0.35, 0, 1);
 
   const acceleration = clamp(
-    46 + gearShortness * 30 + rearGripWindow * 12 + rearDampingWindow * 6 - rearPressure * 6,
+    46 + gearShortness * 30 + rearGripWindow * 12 + rearDampingWindow * 6 - rearPressure * 6 + traits.accelerationBias,
     0,
     100,
   );
   const topSpeed = clamp(
-    55 + (1 - gearShortness) * 31 + balanceWindow * 8 - rearSpring * 3,
+    55 + (1 - gearShortness) * 31 + balanceWindow * 8 - rearSpring * 3 + traits.topSpeedBias,
     0,
     100,
   );
   const turnIn = clamp(
-    34 + frontBar * 24 + frontDamping * 18 + frontSpring * 12 + (1 - frontPressure) * 8 - rearBar * 6,
+    34 + frontBar * 24 + frontDamping * 18 + frontSpring * 12 + (1 - frontPressure) * 8 - rearBar * 6 + traits.turnInBias,
     0,
     100,
   );
   const midCornerGrip = clamp(
-    38 + ((frontGripWindow + rearGripWindow) / 2) * 30 + ((frontSpringWindow + rearSpringWindow) / 2) * 12 + balanceWindow * 16,
+    38 + ((frontGripWindow + rearGripWindow) / 2) * 30 + ((frontSpringWindow + rearSpringWindow) / 2) * 12 + balanceWindow * 16 + traits.gripBias,
     0,
     100,
   );
   const stability = clamp(
-    36 + ((frontDampingWindow + rearDampingWindow) / 2) * 22 + (1 - gearShortness) * 10 + balanceWindow * 20 + (1 - Math.abs(tractionBias)) * 8,
+    36 + ((frontDampingWindow + rearDampingWindow) / 2) * 22 + (1 - gearShortness) * 10 + balanceWindow * 20 + (1 - Math.abs(tractionBias)) * 8 + traits.stabilityBias,
     0,
     100,
   );
   const comfort = clamp(
-    84 - ((frontSpring + rearSpring) / 2) * 34 - ((frontDamping + rearDamping) / 2) * 24 - ((frontBar + rearBar) / 2) * 18 - ((frontPressure + rearPressure) / 2) * 7,
+    84 - ((frontSpring + rearSpring) / 2) * 34 - ((frontDamping + rearDamping) / 2) * 24 - ((frontBar + rearBar) / 2) * 18 - ((frontPressure + rearPressure) / 2) * 7 + traits.comfortBias,
     0,
     100,
   );
@@ -296,17 +364,17 @@ function evaluateSetup() {
     const speed = 60 + index * 20;
     const speedFactor = index / 7;
     const frontGrip = clamp(
-      48 + frontGripWindow * 30 + frontDampingWindow * 10 - frontPlatform * 8 + turnIn * 0.18 - speedFactor * (12 + frontBar * 8),
+      48 + frontGripWindow * 30 + frontDampingWindow * 10 - frontPlatform * 8 + turnIn * 0.18 - speedFactor * (12 + frontBar * 8) + traits.gripBias,
       0,
       100,
     );
     const rearGrip = clamp(
-      48 + rearGripWindow * 28 + rearDampingWindow * 8 - rearPlatform * 6 + stability * 0.16 - speedFactor * (8 + rearBar * 6),
+      48 + rearGripWindow * 28 + rearDampingWindow * 8 - rearPlatform * 6 + stability * 0.16 - speedFactor * (8 + rearBar * 6) + traits.accelerationBias * 0.5,
       0,
       100,
     );
     const stabilityCurve = clamp(
-      44 + balanceWindow * 24 + stability * 0.18 - Math.abs(axleDelta) * 14 - speedFactor * (10 + Math.abs(pressureDelta) * 12),
+      44 + balanceWindow * 24 + stability * 0.18 - Math.abs(axleDelta) * 14 - speedFactor * (10 + Math.abs(pressureDelta) * 12) + traits.stabilityBias * 0.6,
       0,
       100,
     );
@@ -318,7 +386,12 @@ function evaluateSetup() {
     };
   });
 
+  const yaw = clamp(axleDelta * 0.85 + tractionBias * -0.7 + traits.yawBias, -1, 1);
+  const roll = clamp(((frontBar + rearBar + frontSpring + rearSpring) / 4 - 0.5) * -1.1 + traits.rollBias, -1, 1);
+  const pitch = clamp(((gearShortness - 0.5) * 0.45) + ((rearDamping - frontDamping) * 0.35) + traits.pitchBias, -1, 1);
+
   return {
+    model,
     metrics,
     overall,
     bias,
@@ -330,6 +403,7 @@ function evaluateSetup() {
     cornerFeel,
     axleBalance,
     curveSeries,
+    attitude: { yaw, roll, pitch },
   };
 }
 
@@ -459,8 +533,63 @@ function drawBars(metrics) {
     .join("");
 }
 
+function drawAttitude(attitude, axleBalance) {
+  const yawAngle = attitude.yaw * 12;
+  const rollAngle = attitude.roll * 10;
+  const bodyY = 104 - attitude.roll * 14;
+  const noseY = 150 - attitude.pitch * 18;
+  const tailY = 150 + attitude.pitch * 14;
+  const frontLoad = clamp(56 - attitude.pitch * 18 - attitude.yaw * 8, 35, 75);
+  const rearLoad = clamp(56 + attitude.pitch * 18 + attitude.yaw * 8, 35, 75);
+  const leftLoad = clamp(56 + attitude.roll * 18, 35, 75);
+  const rightLoad = clamp(56 - attitude.roll * 18, 35, 75);
+
+  const balanceText =
+    axleBalance === "尾部更活跃" ? "尾部旋转更积极" :
+    axleBalance === "前轴更保守" ? "前轴稳定但更易推头" :
+    "四轮节奏接近中性";
+
+  attitudeFigure.innerHTML = `
+    <defs>
+      <linearGradient id="bodyGlow" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="rgba(83,208,255,0.95)"></stop>
+        <stop offset="100%" stop-color="rgba(255,138,61,0.95)"></stop>
+      </linearGradient>
+    </defs>
+    <g>
+      <text class="attitude-title" x="16" y="24">俯视过弯姿态</text>
+      <text class="attitude-note" x="16" y="42">${balanceText}</text>
+      <path class="attitude-arc" d="M84 248 C150 166, 300 122, 470 138"></path>
+      <g transform="translate(284 ${bodyY}) rotate(${yawAngle})">
+        <ellipse class="car-shadow" cx="0" cy="68" rx="116" ry="26"></ellipse>
+        <rect class="car-body" x="-100" y="-2" width="200" height="136" rx="58"></rect>
+        <rect class="car-cabin" x="-50" y="18" width="100" height="66" rx="28"></rect>
+        <g transform="rotate(${rollAngle} 0 66)">
+          <rect class="wheel front-left" x="-104" y="18" width="24" height="46" rx="10"></rect>
+          <rect class="wheel front-right" x="80" y="18" width="24" height="46" rx="10"></rect>
+          <rect class="wheel rear-left" x="-104" y="74" width="24" height="46" rx="10"></rect>
+          <rect class="wheel rear-right" x="80" y="74" width="24" height="46" rx="10"></rect>
+        </g>
+        <path class="car-direction" d="M0 -24 L16 0 L6 0 L6 22 L-6 22 L-6 0 L-16 0 Z"></path>
+      </g>
+      <g class="load-group">
+        <text class="load-label" x="114" y="${noseY}">前轴载荷 ${Math.round(frontLoad)}</text>
+        <text class="load-label" x="400" y="${tailY}">后轴载荷 ${Math.round(rearLoad)}</text>
+        <text class="load-label" x="34" y="126">左侧 ${Math.round(leftLoad)}</text>
+        <text class="load-label" x="476" y="126">右侧 ${Math.round(rightLoad)}</text>
+      </g>
+    </g>
+  `;
+}
+
 function updateDashboard() {
   const result = evaluateSetup();
+  const model = result.model;
+
+  modelSelect.value = model.key;
+  modelName.textContent = model.name;
+  modelSummary.textContent = model.summary;
+  modelTags.textContent = model.tags;
 
   scoreTargets.overall.textContent = result.overall;
   scoreTargets.bias.textContent = result.bias;
@@ -475,7 +604,9 @@ function updateDashboard() {
   drawRadar(result.metrics);
   drawBars(result.metrics);
   drawCurve(result.curveSeries);
+  drawAttitude(result.attitude, result.axleBalance);
 }
 
+buildModelPicker();
 buildControls();
 updateDashboard();

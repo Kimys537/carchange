@@ -39,6 +39,17 @@
           <p class="kicker">Setup Controls</p>
           <h3>调教参数</h3>
         </div>
+        <div class="model-card">
+          <div class="model-row">
+            <label class="model-label" for="carModel">车型预设</label>
+            <select id="carModel" class="model-select" aria-label="车型选择"></select>
+          </div>
+          <div class="model-copy">
+            <strong id="modelName">前驱钢炮</strong>
+            <p id="modelSummary">前轴响应快，入弯信心高，但极限更容易推头。</p>
+            <span id="modelTags" class="model-tags">FWD / 灵活 / 城市赛道</span>
+          </div>
+        </div>
         <div class="controls-grid" id="controls"></div>
       </section>
 
@@ -92,6 +103,14 @@
             <span><i class="legend rear"></i>后轴抓地</span>
             <span><i class="legend stability"></i>稳定窗口</span>
           </div>
+        </div>
+
+        <div class="attitude-card">
+          <div class="chart-header">
+            <h4>车辆过弯姿态图</h4>
+            <p>从俯视角观察车身指向、侧倾与载荷迁移</p>
+          </div>
+          <svg id="attitudeFigure" viewBox="0 0 560 280" aria-label="车辆过弯姿态图"></svg>
         </div>
 
         <div class="insights-grid">

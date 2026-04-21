@@ -179,6 +179,60 @@ h1 {
   gap: 14px;
 }
 
+.model-card,
+.attitude-card {
+  margin-bottom: 18px;
+  padding: 18px;
+  border-radius: 22px;
+  border: 1px solid rgba(201, 224, 255, 0.1);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.model-row {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.model-label {
+  color: #dcecff;
+  font-size: 0.94rem;
+  font-weight: 600;
+}
+
+.model-select {
+  width: min(220px, 100%);
+  padding: 11px 14px;
+  border: 1px solid rgba(201, 224, 255, 0.16);
+  border-radius: 14px;
+  background: rgba(8, 17, 31, 0.9);
+  color: var(--text);
+  font: inherit;
+}
+
+.model-copy strong {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 1.08rem;
+}
+
+.model-copy p {
+  margin: 0 0 10px;
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+.model-tags {
+  display: inline-flex;
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: rgba(83, 208, 255, 0.1);
+  color: #d8ebff;
+  font-size: 0.82rem;
+}
+
 .control-card {
   display: grid;
   gap: 12px;
@@ -470,6 +524,57 @@ h1 {
   background: var(--lime);
 }
 
+#attitudeFigure {
+  width: 100%;
+  min-height: 260px;
+}
+
+.attitude-title {
+  fill: #e8f4ff;
+  font-size: 13px;
+}
+
+.attitude-note {
+  fill: var(--muted);
+  font-size: 12px;
+}
+
+.attitude-arc {
+  fill: none;
+  stroke: rgba(201, 224, 255, 0.18);
+  stroke-width: 2;
+  stroke-dasharray: 10 10;
+}
+
+.car-shadow {
+  fill: rgba(0, 0, 0, 0.26);
+}
+
+.car-body {
+  fill: url(#bodyGlow);
+  stroke: rgba(255, 255, 255, 0.18);
+  stroke-width: 2;
+}
+
+.car-cabin {
+  fill: rgba(7, 17, 28, 0.72);
+  stroke: rgba(201, 224, 255, 0.24);
+  stroke-width: 1.2;
+}
+
+.wheel {
+  fill: rgba(9, 12, 18, 0.9);
+}
+
+.car-direction {
+  fill: rgba(238, 244, 255, 0.95);
+}
+
+.load-label {
+  fill: #dcecff;
+  font-size: 12px;
+}
+
 @media (max-width: 1120px) {
   .hero,
   .dashboard,
@@ -498,6 +603,15 @@ h1 {
 
   .score-strip {
     grid-template-columns: 1fr;
+  }
+
+  .model-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .model-select {
+    width: 100%;
   }
 
   .bar-row {
